@@ -1,6 +1,8 @@
 package com.eya.films.restcontrollers;
 import java.io.IOException;
 import java.util.List;
+
+import org.springframework.security.core.Authentication;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -62,5 +64,10 @@ public class FilmRESTController {
 	    filmService.uploadImageFS(file, idFilm);
 	    return ResponseEntity.ok().build();
 	}
+    
+    @RequestMapping(value = "/auth", method = RequestMethod.GET)
+    public Authentication getAuth(Authentication auth) {
+        return auth;
+    }
 
 }
